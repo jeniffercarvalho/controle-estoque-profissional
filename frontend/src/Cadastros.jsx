@@ -89,7 +89,12 @@ export function Cadastros({ tipo, abrirVinculos }) {
             : ['Empresa', 'CNPJ', 'Contato', 'Ações']}>
             {filtrados.map(item => <tr key={item.id}>
               {produto ? <>
-                <td><strong>{item.nome}</strong><small>{item.codigoBarras || 'Sem código de barras'}</small></td>
+                <td>
+                  <div className="produto-celula">
+                    {item.imagem && <img className="produto-miniatura" src={item.imagem} alt="" loading="lazy" />}
+                    <div><strong>{item.nome}</strong><small>{item.codigoBarras || 'Sem código de barras'}</small></div>
+                  </div>
+                </td>
                 <td>{item.categoria}</td><td><span className="quantidade">{item.quantidade}</span></td>
                 <td>{formatarPreco(item.precoCentavos)}</td>
               </> : <>

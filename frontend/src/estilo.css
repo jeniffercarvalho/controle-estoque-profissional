@@ -69,6 +69,11 @@ textarea { resize: vertical; }
 .detalhes p { margin: 6px 0 0; white-space: pre-wrap; }
 .linha-formulario { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin: 0 0 15px; }
 .selecao + .rolagem { margin-top: 15px; }
+.produto-celula { display: flex; align-items: center; gap: 10px; }
+.produto-celula div { min-width: 0; }
+.produto-miniatura, .produto-previa { border: 1px solid var(--borda); border-radius: 7px; background: #f4f7f5; object-fit: contain; }
+.produto-miniatura { flex: 0 0 48px; width: 48px; height: 48px; }
+.produto-previa { width: 128px; height: 128px; }
 
 @media (max-width: 760px) {
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }

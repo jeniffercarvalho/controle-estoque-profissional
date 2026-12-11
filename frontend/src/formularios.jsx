@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Aviso, Campo } from './componentes.jsx';
 import { formatarCnpj } from './api.js';
 
@@ -71,6 +71,18 @@ export function Formulario({ tipo, registro, salvar, fechar }) {
   const categoriaPadrao = !categoriaAtual || categorias.includes(categoriaAtual) ? categoriaAtual : 'customizada';
   const [categoria, setCategoria] = useState(categoriaPadrao);
   const [manterImagem, setManterImagem] = useState(Boolean(registro?.imagem));
+  const [previaNova, setPreviaNova] = useState('');
+  const previa = previaNova || (manterImagem ? registro?.imagem : '');
+
+  useEffect(() => {
+    if (previaNova) return () => URL.revokeObjectURL(previaNova);
+  }, [previaNova]);
+
+  function selecionarImagem(evento) {
+    const arquivo = evento.target.files[0];
+    setPreviaNova(tiposImagem.includes(arquivo?.type) ? URL.createObjectURL(arquivo) : '');
+    setErros(atuais => ({ ...atuais, imagem: undefined }));
+  }
 
   function atributos(nome) {
     return {
@@ -154,8 +166,11 @@ export function Formulario({ tipo, registro, salvar, fechar }) {
             </Campo>
             <Campo nome="imagem" titulo="Imagem (opcional)" erro={erros.imagem} largo>
               <input {...atributos('imagem')} type="file" accept="image/jpeg,image/png,image/webp"
+                onChange={selecionarImagem}
                 aria-describedby={erros.imagem ? 'imagem-erro imagem-ajuda' : 'imagem-ajuda'} />
               <small id="imagem-ajuda">Fotos acima de 1 MB são reduzidas automaticamente.</small>
+              {previa && <img key={previa} className="produto-previa" src={previa} alt="Prévia da imagem do produto"
+                onError={evento => { evento.currentTarget.hidden = true; }} />}
               {registro?.imagem && <label className="check">
                 <input type="checkbox" checked={manterImagem} onChange={evento => setManterImagem(evento.target.checked)} />
                 Manter imagem atual quando nenhum arquivo novo for enviado
@@ -182,4 +197,3 @@ export function Formulario({ tipo, registro, salvar, fechar }) {
     </section>
   );
 }
-
