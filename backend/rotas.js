@@ -3,7 +3,7 @@ import { controlarFornecedores } from './controladores/fornecedores.js';
 import { controlarAssociacoes } from './controladores/associacoes.js';
 import { ErroHttp, lerJson, responder, validarId } from './http.js';
 
-export function criarRotas(banco) {
+export function criarRotas(banco, responderAlteracao = responder) {
   const produtos = controlarProdutos(banco);
   const fornecedores = controlarFornecedores(banco);
   const associacoes = controlarAssociacoes(banco, produtos, fornecedores);
@@ -22,17 +22,17 @@ export function criarRotas(banco) {
       }
       if (id === undefined && requisicao.method === 'POST') {
         const item = cadastro.criar(await lerJson(requisicao));
-        return responder(resposta, 201, { ...item, mensagem: cadastro.mensagens.criado }, {
+        return responderAlteracao(resposta, 201, { ...item, mensagem: cadastro.mensagens.criado }, {
           Location: `${base}/${item.id}`,
         });
       }
       if (id !== undefined && requisicao.method === 'PUT') {
         const item = cadastro.atualizar(id, await lerJson(requisicao));
-        return responder(resposta, 200, { ...item, mensagem: cadastro.mensagens.atualizado });
+        return responderAlteracao(resposta, 200, { ...item, mensagem: cadastro.mensagens.atualizado });
       }
       if (id !== undefined && requisicao.method === 'DELETE') {
         cadastro.excluir(id);
-        return responder(resposta, 200, { mensagem: cadastro.mensagens.excluido });
+        return responderAlteracao(resposta, 200, { mensagem: cadastro.mensagens.excluido });
       }
       return metodoIndisponivel(resposta, id === undefined ? 'GET, POST' : 'GET, PUT, DELETE');
     }
@@ -50,13 +50,13 @@ export function criarRotas(banco) {
         if (requisicao.method === 'POST') {
           const { fornecedorId } = await lerJson(requisicao);
           associacoes.associar(id, validarId(fornecedorId));
-          return responder(resposta, 201, { mensagem: 'Fornecedor associado com sucesso ao produto!' });
+          return responderAlteracao(resposta, 201, { mensagem: 'Fornecedor associado com sucesso ao produto!' });
         }
         return metodoIndisponivel(resposta, 'GET, POST');
       }
       if (requisicao.method !== 'DELETE') return metodoIndisponivel(resposta, 'DELETE');
       associacoes.desassociar(id, validarId(identificadorVinculado));
-      return responder(resposta, 200, { mensagem: 'Fornecedor desassociado com sucesso!' });
+      return responderAlteracao(resposta, 200, { mensagem: 'Fornecedor desassociado com sucesso!' });
     }
     throw new ErroHttp(404, 'Rota da API não encontrada.');
   };

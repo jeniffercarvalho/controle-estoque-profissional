@@ -58,3 +58,9 @@ O backend usa o servidor HTTP e o SQLite integrados ao Node.js. A interface usa 
 ## Repositório existente
 
 Para manter o histórico do projeto, clone seu repositório existente e copie para ele o conteúdo desta pasta, incluindo o arquivo `.gitignore`. Execute `npm ci` e `npm start` para conferir o projeto. Depois de revisar os arquivos no VS Code, faça o commit na branch que você usa no repositório. Dependências, arquivos compilados e dados locais são ignorados pelo Git.
+
+## Publicação na Vercel
+
+A Vercel serve a interface compilada e executa a API em uma função. Conecte um Vercel Blob privado ao projeto para a função salvar o SQLite em armazenamento persistente. Com a conexão via OIDC, a Vercel define `BLOB_STORE_ID`. Use um armazenamento separado para testes e outro para produção se ambos os ambientes forem usados com dados próprios.
+
+A cada consulta, a função lê o arquivo SQLite. A cada alteração, grava a nova versão usando o ETag para detectar gravações simultâneas. Esse formato é destinado à demonstração acadêmica, com limite de 32 MiB para o banco. A execução local continua usando `dados/estoque.sqlite`.
