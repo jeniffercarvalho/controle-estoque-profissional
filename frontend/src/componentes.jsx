@@ -15,12 +15,12 @@ export function Campo({ nome, titulo, erro, largo = false, children }) {
   );
 }
 
-export function Tabela({ rotulo, colunas, children }) {
+export function Tabela({ rotulo, colunas, adaptavel = false, children }) {
   return (
-    <div className="rolagem" tabIndex="0" role="region" aria-label={rotulo}>
-      <table aria-label={rotulo}>
-        <thead><tr>{colunas.map(coluna => <th key={coluna} scope="col">{coluna}</th>)}</tr></thead>
-        <tbody>{children}</tbody>
+    <div className={adaptavel ? 'rolagem rolagem-adaptavel' : 'rolagem'} tabIndex="0" role="region" aria-label={rotulo}>
+      <table aria-label={rotulo} role="table">
+        <thead role="rowgroup"><tr role="row">{colunas.map(coluna => <th key={coluna} scope="col" role="columnheader">{coluna}</th>)}</tr></thead>
+        <tbody role="rowgroup">{children}</tbody>
       </table>
     </div>
   );

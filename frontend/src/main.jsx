@@ -31,7 +31,9 @@ function App() {
         <a href="#produtos" className="marca"><span className="marca-icone" aria-hidden="true" />Controle de estoque</a>
         <nav aria-label="Navegação principal">
           {Object.entries(paginas).map(([pagina, titulo]) => <a key={pagina} href={`#${pagina}`}
-            aria-current={pagina === navegacao.pagina ? 'page' : undefined}>{titulo}</a>)}
+            aria-current={pagina === navegacao.pagina ? 'page' : undefined}>
+            <span className={`icone icone-${pagina}`} aria-hidden="true" />{titulo}
+          </a>)}
         </nav>
       </aside>
       <main>
