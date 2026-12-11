@@ -3,6 +3,8 @@ import { Aviso, Campo } from './componentes.jsx';
 import { formatarCnpj } from './api.js';
 
 const categorias = ['Eletrônicos', 'Alimentos', 'Vestuário', 'Papelaria', 'Limpeza', 'Outros'];
+const limiteImagem = 1_048_576;
+const tiposImagem = ['image/png', 'image/jpeg', 'image/webp'];
 const camposFornecedor = [
   { nome: 'nomeEmpresa', titulo: 'Nome da empresa', placeholder: 'Insira o nome da empresa', maxLength: 150 },
   { nome: 'cnpj', titulo: 'CNPJ', placeholder: '00.000.000/0000-00', maxLength: 18, inputMode: 'numeric' },
@@ -29,6 +31,35 @@ function lerImagem(arquivo) {
     leitor.onerror = () => rejeitar(new Error('Não foi possível ler a imagem.'));
     leitor.readAsDataURL(arquivo);
   });
+}
+
+async function prepararImagem(arquivo) {
+  if (!tiposImagem.includes(arquivo.type)) throw new Error('Selecione uma imagem JPEG, PNG ou WebP.');
+  if (arquivo.size <= limiteImagem) return lerImagem(arquivo);
+
+  const imagem = await createImageBitmap(arquivo).catch(() => {
+    throw new Error('Não foi possível abrir a imagem. Tente outro arquivo.');
+  });
+  try {
+    const canvas = document.createElement('canvas');
+    const contexto = canvas.getContext('2d', { alpha: false });
+    if (!contexto) throw new Error('Não foi possível reduzir a imagem neste navegador.');
+
+    // Reduz a foto no navegador antes de enviar para a API, que aceita até 1 MiB.
+    for (const tamanho of [1000, 600]) {
+      const escala = Math.min(1, tamanho / Math.max(imagem.width, imagem.height));
+      canvas.width = Math.max(1, Math.round(imagem.width * escala));
+      canvas.height = Math.max(1, Math.round(imagem.height * escala));
+      contexto.fillStyle = '#fff';
+      contexto.fillRect(0, 0, canvas.width, canvas.height);
+      contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+      const reduzida = await new Promise(resolver => canvas.toBlob(resolver, 'image/jpeg', 0.82));
+      if (reduzida?.size && reduzida.size <= limiteImagem) return lerImagem(reduzida);
+    }
+    throw new Error('Não foi possível reduzir a imagem para até 1 MB.');
+  } finally {
+    imagem.close();
+  }
 }
 
 export function Formulario({ tipo, registro, salvar, fechar }) {
@@ -63,12 +94,13 @@ export function Formulario({ tipo, registro, salvar, fechar }) {
         dados.categoria = categoria === 'customizada' ? dados.outraCategoria : categoria;
         delete dados.outraCategoria;
         const arquivo = dados.imagem;
-        if (arquivo?.name && (arquivo.size > 1_048_576 || !['image/png', 'image/jpeg', 'image/webp'].includes(arquivo.type))) {
+        try {
+          dados.imagem = arquivo?.name ? await prepararImagem(arquivo) : manterImagem ? registro.imagem : null;
+        } catch (falha) {
           const erro = new Error('Confira os campos destacados.');
-          erro.campos = { imagem: 'Selecione uma imagem JPEG, PNG ou WebP de até 1 MB.' };
+          erro.campos = { imagem: falha.message };
           throw erro;
         }
-        dados.imagem = arquivo?.name ? await lerImagem(arquivo) : manterImagem ? registro.imagem : null;
       }
       await salvar(dados);
     } catch (erro) {
@@ -120,8 +152,10 @@ export function Formulario({ tipo, registro, salvar, fechar }) {
             <Campo nome="dataValidade" titulo="Data de validade (opcional)" erro={erros.dataValidade}>
               <input {...atributos('dataValidade')} type="date" defaultValue={registro?.dataValidade ?? ''} />
             </Campo>
-            <Campo nome="imagem" titulo="Imagem (opcional, até 1 MB)" erro={erros.imagem} largo>
-              <input {...atributos('imagem')} type="file" accept="image/jpeg,image/png,image/webp" />
+            <Campo nome="imagem" titulo="Imagem (opcional)" erro={erros.imagem} largo>
+              <input {...atributos('imagem')} type="file" accept="image/jpeg,image/png,image/webp"
+                aria-describedby={erros.imagem ? 'imagem-erro imagem-ajuda' : 'imagem-ajuda'} />
+              <small id="imagem-ajuda">Fotos acima de 1 MB são reduzidas automaticamente.</small>
               {registro?.imagem && <label className="check">
                 <input type="checkbox" checked={manterImagem} onChange={evento => setManterImagem(evento.target.checked)} />
                 Manter imagem atual quando nenhum arquivo novo for enviado
@@ -148,3 +182,4 @@ export function Formulario({ tipo, registro, salvar, fechar }) {
     </section>
   );
 }
+
