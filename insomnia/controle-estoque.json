@@ -1,0 +1,265 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-11T00:00:00.000Z",
+  "__export_source": "controle-estoque",
+  "resources": [
+    {
+      "_id": "wrk_controle_estoque_gran",
+      "_type": "workspace",
+      "scope": "collection",
+      "name": "Controle de estoque — Projeto Integrador"
+    },
+    {
+      "_id": "env_controle_estoque",
+      "_type": "environment",
+      "parentId": "wrk_controle_estoque_gran",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000",
+        "produto_id": 1,
+        "fornecedor_id": 1
+      }
+    },
+    {
+      "_id": "fld_controle_estoque_1",
+      "parentId": "wrk_controle_estoque_gran",
+      "_type": "request_group",
+      "name": "Produtos"
+    },
+    {
+      "_id": "fld_controle_estoque_2",
+      "parentId": "wrk_controle_estoque_gran",
+      "_type": "request_group",
+      "name": "Fornecedores"
+    },
+    {
+      "_id": "fld_controle_estoque_3",
+      "parentId": "wrk_controle_estoque_gran",
+      "_type": "request_group",
+      "name": "Associações"
+    },
+    {
+      "_id": "req_controle_estoque_1",
+      "parentId": "fld_controle_estoque_1",
+      "_type": "request",
+      "name": "Listar produtos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/produtos",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 0
+    },
+    {
+      "_id": "req_controle_estoque_2",
+      "parentId": "fld_controle_estoque_1",
+      "_type": "request",
+      "name": "Cadastrar produto",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/produtos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Caderno\",\n  \"descricao\": \"Caderno com capa azul\",\n  \"codigoBarras\": \"0012345\",\n  \"quantidade\": 12,\n  \"categoria\": \"Papelaria\",\n  \"precoCentavos\": 1590,\n  \"dataValidade\": null\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_controle_estoque_3",
+      "parentId": "fld_controle_estoque_1",
+      "_type": "request",
+      "name": "Consultar produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/produtos/{{ _.produto_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_controle_estoque_4",
+      "parentId": "fld_controle_estoque_1",
+      "_type": "request",
+      "name": "Atualizar produto",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/produtos/{{ _.produto_id }}",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Caderno\",\n  \"descricao\": \"Caderno com capa azul\",\n  \"codigoBarras\": \"0012345\",\n  \"quantidade\": 20,\n  \"categoria\": \"Papelaria\",\n  \"precoCentavos\": 1590,\n  \"dataValidade\": null\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_controle_estoque_5",
+      "parentId": "fld_controle_estoque_1",
+      "_type": "request",
+      "name": "Excluir produto",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/produtos/{{ _.produto_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_controle_estoque_6",
+      "parentId": "fld_controle_estoque_2",
+      "_type": "request",
+      "name": "Listar fornecedores",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/fornecedores",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_controle_estoque_7",
+      "parentId": "fld_controle_estoque_2",
+      "_type": "request",
+      "name": "Cadastrar fornecedor",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/fornecedores",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeEmpresa\": \"Distribuidora Aurora\",\n  \"cnpj\": \"12.345.678/0001-95\",\n  \"endereco\": \"Rua das Flores, 12\",\n  \"telefone\": \"(11) 98765-4321\",\n  \"email\": \"contato@example.com\",\n  \"contatoPrincipal\": \"Ana Lima\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 6
+    },
+    {
+      "_id": "req_controle_estoque_8",
+      "parentId": "fld_controle_estoque_2",
+      "_type": "request",
+      "name": "Consultar fornecedor",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/fornecedores/{{ _.fornecedor_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 7
+    },
+    {
+      "_id": "req_controle_estoque_9",
+      "parentId": "fld_controle_estoque_2",
+      "_type": "request",
+      "name": "Atualizar fornecedor",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/fornecedores/{{ _.fornecedor_id }}",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeEmpresa\": \"Distribuidora Aurora\",\n  \"cnpj\": \"12.345.678/0001-95\",\n  \"endereco\": \"Rua das Flores, 12\",\n  \"telefone\": \"(11) 98765-4321\",\n  \"email\": \"contato@example.com\",\n  \"contatoPrincipal\": \"Carlos Lima\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 8
+    },
+    {
+      "_id": "req_controle_estoque_10",
+      "parentId": "fld_controle_estoque_2",
+      "_type": "request",
+      "name": "Excluir fornecedor",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/fornecedores/{{ _.fornecedor_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 9
+    },
+    {
+      "_id": "req_controle_estoque_11",
+      "parentId": "fld_controle_estoque_3",
+      "_type": "request",
+      "name": "Listar fornecedores do produto",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/produtos/{{ _.produto_id }}/fornecedores",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 10
+    },
+    {
+      "_id": "req_controle_estoque_12",
+      "parentId": "fld_controle_estoque_3",
+      "_type": "request",
+      "name": "Associar fornecedor",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/produtos/{{ _.produto_id }}/fornecedores",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"fornecedorId\": \"{{ _.fornecedor_id }}\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 11
+    },
+    {
+      "_id": "req_controle_estoque_13",
+      "parentId": "fld_controle_estoque_3",
+      "_type": "request",
+      "name": "Listar produtos do fornecedor",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/fornecedores/{{ _.fornecedor_id }}/produtos",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 12
+    },
+    {
+      "_id": "req_controle_estoque_14",
+      "parentId": "fld_controle_estoque_3",
+      "_type": "request",
+      "name": "Desassociar fornecedor",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/produtos/{{ _.produto_id }}/fornecedores/{{ _.fornecedor_id }}",
+      "body": {},
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "metaSortKey": 13
+    }
+  ]
+}
