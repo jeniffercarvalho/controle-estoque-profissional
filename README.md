@@ -9,11 +9,11 @@ Projeto acadêmico de controle de estoque para praticar a integração entre uma
 
 O sistema permite cadastrar, consultar, editar e excluir produtos e fornecedores. A tela de associações mostra os fornecedores de um produto e os produtos de um fornecedor, com opções para adicionar e remover vínculos.
 
-**Tecnologias:** Node.js, React, Vite e SQLite.
+O sistema usa Node.js, React, Vite e SQLite.
 
 ## Como rodar
 
-Com o Node.js 24 ou superior instalado, clone o repositório ou extraia o ZIP. Abra no VS Code a pasta que contém o `package.json` e execute no terminal:
+Com o Node.js 24 ou superior instalado, clone o repositório ou extraia o ZIP. Abra no VS Code a pasta que contém o `package.json` e execute os comandos abaixo no terminal.
 
 ```sh
 npm ci
