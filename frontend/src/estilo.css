@@ -1,3 +1,4 @@
+/* Identidade visual compartilhada pelas telas de produtos, fornecedores e associações. */
 :root {
   color-scheme: light;
   font-family: "Segoe UI", system-ui, sans-serif;
@@ -21,6 +22,7 @@ body { margin: 0; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #2d9475; outline-offset: 3px; }
 button, input, select, textarea { font: inherit; }
+/* Estrutura da página e navegação lateral. A coluna principal pode encolher sem alargar a tela. */
 .app { min-height: 100vh; display: grid; grid-template-columns: 236px minmax(0, 1fr); }
 .lateral { position: sticky; top: 0; height: 100dvh; padding: 26px 16px; background: var(--lateral); color: white; }
 .marca { display: flex; align-items: center; gap: 11px; padding: 0 7px; text-decoration: none; font-size: .99rem; font-weight: 700; letter-spacing: -.015em; }
@@ -33,6 +35,7 @@ nav a:hover { background: #203a32; color: white; }
 nav a[aria-current] { border-color: #3b5d51; background: #25443a; color: #e0faeb; }
 nav :focus-visible { outline-color: #b9e9d3; }
 
+/* Os ícones são desenhados com pseudoelementos e herdam a cor do controle. */
 .icone { position: relative; display: inline-block; width: 18px; height: 18px; flex: 0 0 18px; color: inherit; }
 .icone::before, .icone::after { content: ""; position: absolute; display: block; }
 .icone-produtos::before { inset: 3px 1px 1px; border: 1.5px solid; border-radius: 3px; }
@@ -51,6 +54,7 @@ nav :focus-visible { outline-color: #b9e9d3; }
 .icone-busca::before { inset: 1px 4px 4px 1px; border: 1.5px solid; border-radius: 50%; }
 .icone-busca::after { width: 6px; height: 1.5px; top: 13px; left: 11px; background: currentColor; transform: rotate(45deg); border-radius: 2px; }
 
+/* Cabeçalhos e ação principal de cada página. */
 main { width: 100%; max-width: 1440px; padding: 45px clamp(24px, 4vw, 60px) 55px; }
 .titulo-pagina { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 0 0 26px; }
 h1 { margin: 0; font-size: clamp(2.3rem, 4.2vw, 3.15rem); font-weight: 720; line-height: 1.03; letter-spacing: -.065em; }
@@ -58,6 +62,7 @@ h2 { margin: 0; font-size: 1.15rem; font-weight: 710; letter-spacing: -.025em; l
 .titulo-pagina p { max-width: 53ch; margin: 9px 0 0; color: var(--suave); line-height: 1.5; }
 .botao-novo { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 0 0 auto; white-space: nowrap; }
 
+/* Indicadores calculados a partir dos produtos cadastrados. */
 .resumo-estoque { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 22px; }
 .resumo-estoque > div { position: relative; min-width: 0; padding: 18px 19px; border: 1px solid var(--borda); border-radius: 13px; background: var(--superficie); box-shadow: var(--sombra); }
 .resumo-estoque dt { margin-right: 38px; color: var(--suave); font-size: .86rem; font-weight: 600; }
@@ -68,6 +73,7 @@ h2 { margin: 0; font-size: 1.15rem; font-weight: 710; letter-spacing: -.025em; l
 .resumo-estoque .icone-unidades::after { top: 12px; bottom: 11px; left: 13px; width: 7px; }
 .resumo-estoque .icone-categorias::before { top: 9px; left: 9px; }
 
+/* Painéis, filtros e tabelas. A área de rolagem contém tabelas mais largas que o painel. */
 .painel { border: 1px solid var(--borda); border-radius: 14px; background: var(--superficie); padding: 21px; margin: 0 0 17px; box-shadow: var(--sombra); min-width: 0; }
 .painel-lista { padding: 0; overflow: hidden; }
 .ferramentas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 18px; padding: 18px 20px; }
@@ -96,6 +102,7 @@ small { margin-top: 3px; color: var(--suave); font-size: .78rem; }
 .quantidade { color: #1b604a; background: var(--verde-claro); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .quantidade.zerada { color: #874328; background: #fbeee6; }
 
+/* Botões e ações de linha, com tratamento visual para exclusões e desassociações. */
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 button { min-height: 41px; padding: 8px 13px; border: 1px solid transparent; border-radius: 8px; background: var(--verde); color: white; cursor: pointer; font-size: .89rem; font-weight: 650; }
 button:hover:not(:disabled) { background: var(--verde-escuro); }
@@ -107,6 +114,7 @@ button:disabled { cursor: default; opacity: .52; }
 .perigo { color: #a03b32; }
 .perigo:hover:not(:disabled) { background: #fff0ed; }
 
+/* Formulários, validação e mensagens de retorno da API. */
 .formulario h2, .paineis-associacoes h2 { padding-bottom: 13px; border-bottom: 1px solid var(--borda); }
 .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 18px; min-width: 0; margin: 18px 0; padding: 0; border: 0; }
 .campo { display: grid; align-content: start; gap: 6px; font-size: .87rem; font-weight: 600; line-height: 1.4; }
@@ -122,6 +130,7 @@ textarea { resize: vertical; }
 .aviso { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #bfdccb; border-radius: 8px; background: #eaf5ee; color: #23543b; }
 .aviso.erro { border-color: #f0c6c1; background: #fff0ed; color: #872d29; }
 
+/* Seletores e detalhes dos vínculos entre produtos e fornecedores. */
 .selecao { width: min(100%, 430px); margin-top: 14px; }
 .detalhes { display: flex; align-items: center; gap: 13px; margin-top: 15px; padding: 12px; border: 1px solid var(--borda); border-radius: 9px; background: #f6f9f7; }
 .detalhes img { width: 62px; height: 62px; flex: 0 0 62px; border: 1px solid var(--borda); border-radius: 7px; object-fit: cover; }
@@ -130,6 +139,7 @@ textarea { resize: vertical; }
 .linha-formulario { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin: 0 0 14px; }
 .linha-formulario .selecao { flex: 1 1 225px; }
 .selecao + :is(.rolagem, .aviso) { margin-top: 14px; }
+/* A listagem usa miniaturas compactas. O formulário reserva espaço para uma prévia maior. */
 .produto-celula { display: flex; align-items: center; gap: 10px; }
 .produto-celula div { min-width: 0; }
 .produto-miniatura, .produto-previa { border: 1px solid var(--borda); border-radius: 8px; background: #f3f7f4; object-fit: contain; }
@@ -137,10 +147,12 @@ textarea { resize: vertical; }
 .produto-sem-foto { display: grid; place-items: center; color: var(--suave); }
 .produto-previa { width: 128px; height: 128px; }
 
+/* Em telas largas, as duas consultas de associação cabem lado a lado. */
 @media (min-width: 1260px) {
   .paineis-associacoes { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 14px; }
 }
 
+/* Em telas intermediárias, reduz os espaçamentos para acomodar as tabelas. */
 @media (max-width: 1000px) {
   .app { grid-template-columns: 186px minmax(0, 1fr); }
   .lateral { padding-inline: 11px; }
@@ -150,6 +162,7 @@ textarea { resize: vertical; }
   .painel-lista :is(td, th) { padding-inline: 9px; }
 }
 
+/* No celular, a navegação vai para o topo e os formulários passam para uma coluna. */
 @media (max-width: 760px) {
   .app { grid-template-columns: minmax(0, 1fr); }
   .lateral { position: relative; height: auto; padding: 13px 15px 11px; }
@@ -174,6 +187,7 @@ textarea { resize: vertical; }
   .lista-rodape { padding: 10px 14px; }
   .painel-lista .vazio { margin: 0 14px 14px; }
   .campos { grid-template-columns: minmax(0, 1fr); }
+  /* Cada linha vira um cartão. Os cabeçalhos ficam acessíveis e data-coluna fornece os rótulos visíveis. */
   .rolagem-adaptavel table, .rolagem-adaptavel tbody { display: block; }
   .rolagem-adaptavel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rolagem-adaptavel tbody { padding: 0 14px 12px; }
@@ -185,3 +199,4 @@ textarea { resize: vertical; }
   .painel-lista .rolagem-adaptavel .registro-principal { border-bottom: 1px solid var(--borda); margin-bottom: 5px; }
   .painel-lista .rolagem-adaptavel .registro-acoes { padding-top: 5px; }
 }
+
